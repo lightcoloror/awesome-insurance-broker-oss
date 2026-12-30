@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/resources.md
+!/templates/
+!/templates/source-card.md
+!/templates/compare-terms.md
+!/templates/review.md
+!/templates/correction.md
