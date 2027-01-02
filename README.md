@@ -1,21 +1,63 @@
 # Awesome Insurance Broker
 
-保险经纪公开资料索引与空白模板。用一张卡记下从哪里找到原文，再把比较中的分歧、发布前的疑问和后续更正留给下一位复核者。
+[English](README.md) · [中文](README.zh-CN.md) · [More Open-Source Tools](https://tuyujia.com.cn/acan/tools.html#repos)
 
-## 按问题选模板
+## 30-Second Problem
 
-| 我想做什么 | 从这里开始 | 完成时应能回答 |
+Comparing insurance policy terms or drafting public explainers is a high-consequence workflow that commonly breaks in three ways:
+
+1. **Second-hand quotes without primary verification**: relying on screenshots or outdated blog posts without recording the issuing body, document number, version, and effective date.
+2. **Apples-to-oranges comparisons**: mixing model clauses, actual product filings, and marketing brochures—or treating an unfound exclusion as proof that none exists.
+3. **Untraceable updates**: when regulations or policy wordings change, teams cannot trace which published claims are affected or verify corrections.
+
+This repository is a **zero-dependency, blank-template verification kit** (1 curated public-source index + 1 zero-PII underwriting/claims 20-Q&A compliance guide + 9 linked Markdown templates) that standardizes primary-source lookup, side-by-side comparison, pre-publication review, and versioned corrections.
+
+## Review Workflow
+
+```mermaid
+flowchart LR
+    A["Locate Official Primary Source (resources.md · 4 Public Portals)"] --> B["Record Source Card (templates/source-card.md · 10 Fields)"]
+    B --> C["Compare Terms Like-for-Like (templates/compare-terms.md · 7 Dimensions)"]
+    C --> D["Pre-Publish Compliance Check (templates/review.md · 6 Checkpoints)"]
+    D --> E["Public Explainer or Internal Archive (Zero PII · Zero Guarantees)"]
+    E --> F["Track Version Changes & Corrections (templates/correction.md · 8 Fields)"]
+    F --> D
+```
+
+## 1-Line Quickstart
+
+> Clone and copy the 4 blank templates to a working folder **outside** this repository before filling anything in:
+
+```sh
+git clone https://github.com/lightcoloror/awesome-insurance-broker-oss.git && mkdir -p my-insurance-review && cp awesome-insurance-broker-oss/templates/*.md my-insurance-review/
+```
+
+## Repository Inventory (16 Files Total)
+
+| Goal | File | Verified Structure |
 | --- | --- | --- |
-| 找到官方发布的原文 | [公开资料索引](resources.md) | 谁发布的？要找哪一版？ |
-| 保存一条可回查的依据 | [公开资料摘录卡](templates/source-card.md) | 哪个章节能支持这句话？ |
-| 核对两份公开条款 | [同口径对照表](templates/compare-terms.md) | 比较的条件相同吗？ |
-| 复核一段公开说明 | [发布前核对表](templates/review.md) | 有哪些说法需要删去或补证？ |
-| 更正已引用的旧资料 | [变更与更正记录](templates/correction.md) | 哪句话受影响？替换依据是什么？ |
+| Find official primary texts | [resources.md](resources.md) | **4** authoritative PRC public portals (State Council Policy Library, NFRA Disclosure Portal, Insurance Association of China, Life/Health Product Info Lookup Guide); links only, no redistributed copies |
+| Save a traceable citation | [templates/source-card.md](templates/source-card.md) | **10** structured fields + **3** checklists separating publication date, effective date, and access date |
+| Compare two public texts | [templates/compare-terms.md](templates/compare-terms.md) | **7** comparison dimensions + **3** checklists (mark missing facts as unverified; never rank mismatched scopes) |
+| Audit a draft before release | [templates/review.md](templates/review.md) | **6** compliance checkpoints + **4-column** gap log (strip absolute claims, separate quotes from commentary, check for PII) |
+| Log and verify a correction | [templates/correction.md](templates/correction.md) | **8** change-tracking fields + **3** checklists (requires re-passing `review.md`) |
+| Look up underwriting & claims Q&A (zero-PII) | [docs/underwriting-claims-20qa.md](docs/underwriting-claims-20qa.md) | **20** common health-insurance Q&As (`SYN-QA-01`–`20`) + **1-page** compliance redline & forbidden-word card |
+| Inventory family protection needs | [templates/01-family-protection-needs-inventory.md](templates/01-family-protection-needs-inventory.md) | Synthetic example (`SYN-FAM-2027-01`) separating `0` from `待核` with consent-first checklist |
+| Summarize existing policies safely | [templates/02-existing-policy-summary-card.md](templates/02-existing-policy-summary-card.md) | Synthetic example (`SYN-POL-01`–`04`) preventing shared-sum-assured double counting |
+| Prepare pre-underwriting records | [templates/03-pre-underwriting-material-checklist.md](templates/03-pre-underwriting-material-checklist.md) | Synthetic timeline (`SYN-UW-2027-01`); organize existing reports only, never self-order tests |
+| Log an annual policy review | [templates/04-annual-policy-review-record.md](templates/04-annual-policy-review-record.md) | 8 triggers + neutral 3-path choice (`Path A: Keep as-is` first) + 5 switch-risk checks |
+| Share a 1-page annual checkup | [templates/family-annual-checkup-1page.md](templates/family-annual-checkup-1page.md) | Client-facing printable **12-item** traffic-light self-check (0 insurer/product/PII fields) |
 
-## 使用方法
+## Scope & Compliance Boundaries
 
-先在仓库外复制一份空白模板。只填公开来源的标题、版本、章节定位和自己的概括。同名资料也要核对版本，未查到原文的判断标记为待核。
+- **Good fit**: structured public-source research, term-by-term verification, pre-release compliance review, and auditable corrections for insurance brokers and researchers.
+- **Strict redlines**:
+  1. **No product/insurer endorsements or case advice**: templates verify public text only and never constitute underwriting/claims guarantees or individual advice.
+  2. **Zero PII or filled records**: never commit client records, policies, medical files, filled templates, screenshots, or private attachments to this repository.
+  3. **Primary text required**: search hits serve only as leads until the primary official text is opened and verified.
 
-此处只收录空白结构和公开资料入口。请勿提交个人记录、业务材料、填写后的表格、截图或附件。各表用于资料核对，不提供个案结论。
+## License & Author
 
-[许可与署名](LICENSE)采用 CC BY-SA 4.0，外部链接指向的材料各有其权利声明。
+Licensed under [CC BY-SA 4.0](LICENSE). External official portals retain their respective terms and notices.
+
+By [Bingcan (Lucas) Huang](https://tuyujia.com.cn/acan/) · [Other Tools](https://tuyujia.com.cn/acan/tools.html) · [CV](https://tuyujia.com.cn/acan/cv/index.html)
